@@ -1,0 +1,107 @@
+version: v0.4
+project:
+  name: Asymptotic Lower Bound for the Turán Number of the 3-Cube (Erdős Problem 576)
+  description: Lean 4 formalization of the Erdős–Simonovits / Erdős–Rényi–Sós / Brown
+    asymptotic lower bound (`Erdos576.erdos_576.variants.lower_bound`) from
+    FormalConjectures/ErdosProblems/576.lean, proving that for every ε > 0 and all
+    sufficiently large n, (1/2 - ε) n^(3/2) ≤ ex(n; Q_3), via the polarity graph of PG(2, p)
+    and the Prime Number Theorem in short intervals.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05C35
+  - 05B25
+  - 11N05
+sources:
+- title: Some extremal problems in graph theory
+  authors:
+  - Paul Erdős
+  - Miklós Simonovits
+  location: Combinatorial theory and its applications, I-III (1970), 377–390
+  type: paper
+  relationship: formalizes
+  note: States and proves the lower bound (1/2 + o(1)) n^(3/2) ≤ ex(n; Q_3) (formalized
+    as Erdos576.erdos_576.variants.lower_bound).
+- title: On a problem of graph theory
+  authors:
+  - Paul Erdős
+  - Alfréd Rényi
+  - Vera T. Sós
+  location: Studia Sci. Math. Hungar. 1 (1966), 215–235
+  type: paper
+  relationship: formalizes
+  note: Introduces the C_4-free polarity graph of PG(2, p) used to obtain the lower bound
+    (1/2 - o(1)) n^(3/2) ≤ ex(n; C_4) ≤ ex(n; Q_3).
+- title: On graphs that do not contain a Thomsen graph
+  authors:
+  - William G. Brown
+  location: Canad. Math. Bull. 9 (1966), 281–285
+  type: paper
+  relationship: formalizes
+  note: Independent construction of the C_4-free polarity graph of PG(2, p).
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/576.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/576.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos576.erdos_576.variants.lower_bound.'
+- title: google-deepmind/formal-conjectures (FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Hypercube.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Hypercube.lean
+  type: other
+  relationship: adapts
+  note: 'Source of SimpleGraph.hypercube definition.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/576.lean
+  relationship: adapts
+  note: Adapted Erdos576.erdos_576.variants.lower_bound from upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000123&version=1
+  relationship: background
+  note: Formalizes erdos_576.variants.missing_edge (ex(n; Q_3 - e) = Θ(n^(3/2))), a distinct
+    variant with unspecified big-Θ constants (does not prove erdos_576.variants.lower_bound).
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000055&version=1
+  relationship: background
+  note: Formalizes erdos_576.variants.janzer_sudakov (upper bound for ex(n; Q_k), k ≥ 3).
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos576.erdos_576.variants.lower_bound
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean and its supporting
+    PNT modules; Challenge.lean intentionally retains a sorry placeholder for comparator
+    statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos576
+  statements:
+  - name: erdos_576.variants.lower_bound
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/576.lean at
+      commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
